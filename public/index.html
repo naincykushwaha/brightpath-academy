@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrightPath Academy | Learn. Grow. Succeed.</title>
+  <meta name="description" content="BrightPath Academy offers practical learning and career-focused courses.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="#">BrightPath<span>.</span></a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="tag">YOUR FUTURE STARTS HERE</p>
+        <h1>Learn Today.<br><span>Lead Tomorrow.</span></h1>
+        <p>Build practical skills, gain confidence and prepare for your dream career with BrightPath Academy.</p>
+        <a class="primary-btn" href="#courses">Explore Courses →</a>
+      </div>
+      <div class="hero-card">
+        <div class="book-icon">📚</div>
+        <h3>Learn with Purpose</h3>
+        <p>Practical learning for a brighter future.</p>
+        <div class="stats">
+          <div><strong>Expert</strong><small>Mentors</small></div>
+          <div><strong>Practical</strong><small>Learning</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="courses">
+      <p class="tag">WHAT WE OFFER</p>
+      <h2>Explore Our Courses</h2>
+      <p class="section-intro">Choose a learning path that matches your goals.</p>
+      <div class="course-grid">
+        <article class="course">
+          <div class="course-icon">💻</div>
+          <h3>Web Development</h3>
+          <p>Learn HTML, CSS and JavaScript by building websites.</p>
+          <span>Beginner friendly</span>
+        </article>
+        <article class="course">
+          <div class="course-icon">🤖</div>
+          <h3>Artificial Intelligence</h3>
+          <p>Explore AI concepts and understand modern technology.</p>
+          <span>Future skills</span>
+        </article>
+        <article class="course">
+          <div class="course-icon">📊</div>
+          <h3>Data Analytics</h3>
+          <p>Discover insights using spreadsheets and data tools.</p>
+          <span>Career focused</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div>
+        <p class="tag">ABOUT US</p>
+        <h2>Learning that moves you forward.</h2>
+        <p>BrightPath Academy is a fictional coaching institute concept designed to make learning accessible, practical and engaging.</p>
+      </div>
+      <div class="about-icon">🎓</div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <p class="tag">GET IN TOUCH</p>
+      <h2>Start Your Learning Journey</h2>
+      <p class="section-intro">Send us an enquiry and our team will get back to you.</p>
+      <form id="enquiryForm">
+        <input name="name" placeholder="Your name" required>
+        <input name="email" type="email" placeholder="Email address" required>
+        <input name="course" placeholder="Course you're interested in" required>
+        <button class="primary-btn" type="submit">Submit Enquiry</button>
+        <p id="formMessage" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <button class="chat-toggle" id="chatToggle" aria-label="Open chat">💬</button>
+  <section class="chat-box" id="chatBox" hidden>
+    <div class="chat-header">
+      <div><strong>BrightPath Assistant</strong><small>Usually replies instantly</small></div>
+      <button id="closeChat" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-messages" id="messages">
+      <p class="bot-message">Hello! 👋 Welcome to BrightPath Academy. Ask me about our courses or admissions.</p>
+    </div>
+    <form id="chatForm" class="chat-input">
+      <input id="chatInput" placeholder="Type your message..." required>
+      <button type="submit">➤</button>
+    </form>
+  </section>
+
+  <footer>© 2026 BrightPath Academy. Demo project.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
