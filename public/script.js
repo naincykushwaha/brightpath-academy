@@ -35,33 +35,34 @@ function addMessage(message, type) {
   messages.scrollTop = messages.scrollHeight;
 }
 
-function getReply(message) {
-  const text = message.toLowerCase();
+async function loadHistory() {
+  try {
+    const response = await fetch("/api/history");
+    if (!response.ok) throw new Error("History unavailable");
 
-  if (text.includes("course")) {
-    return "We offer Web Development, Artificial Intelligence and Data Analytics courses. Which one interests you?";
+    const data = await response.json();
+    messages.innerHTML = "";
+
+    if (data.messages.length === 0) {
+      addMessage(
+        "Hello! Welcome to BrightPath Academy. Ask me about our courses or admissions.",
+        "bot"
+      );
+    } else {
+      data.messages.forEach(item => {
+        addMessage(
+          item.message,
+          item.role === "user" ? "user" : "bot"
+        );
+      });
+    }
+  } catch (error) {
+    messages.innerHTML = "";
+    addMessage("Welcome! Ask me about courses or admissions.", "bot");
   }
-
-  if (text.includes("fee") || text.includes("price")) {
-    return "Course fees depend on the selected program. Please submit an enquiry and our team can share details.";
-  }
-
-  if (text.includes("admission") || text.includes("join")) {
-    return "You can submit your details through our enquiry form. Our team will contact you.";
-  }
-
-  if (text.includes("hello") || text.includes("hi")) {
-    return "Hello! Welcome to BrightPath Academy. How can I help you today?";
-  }
-
-  if (text.includes("time") || text.includes("duration")) {
-    return "Course duration varies by program. Please tell us which course you are interested in.";
-  }
-
-  return "Thanks for contacting BrightPath Academy! Ask me about courses, fees or admissions.";
 }
 
-chatForm.addEventListener("submit", async (event) => {
+chatForm.addEventListener("submit", async event => {
   event.preventDefault();
 
   const message = chatInput.value.trim();
@@ -70,25 +71,47 @@ chatForm.addEventListener("submit", async (event) => {
   addMessage(message, "user");
   chatInput.value = "";
 
-  // Temporary local reply. We will connect Cloudflare Worker next.
-  const reply = getReply(message);
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message })
+    });
 
-  setTimeout(() => {
-    addMessage(reply, "bot");
-  }, 400);
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || "Chat failed");
+
+    addMessage(data.reply, "bot");
+  } catch (error) {
+    addMessage("Sorry, the chat service is not available yet.", "bot");
+  }
 });
 
 const enquiryForm = document.getElementById("enquiryForm");
 const formMessage = document.getElementById("formMessage");
 
-enquiryForm.addEventListener("submit", async (event) => {
+enquiryForm.addEventListener("submit", async event => {
   event.preventDefault();
 
   const data = Object.fromEntries(new FormData(enquiryForm));
 
-  // Temporary confirmation. Cloudflare D1 connection comes next.
-  console.log("Enquiry received:", data);
+  try {
+    const response = await fetch("/api/enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
 
-  formMessage.textContent = "Thank you! Your enquiry has been received.";
-  enquiryForm.reset();
+    const result = await response.json();
+
+    if (!response.ok) throw new Error(result.error || "Submission failed");
+
+    formMessage.textContent = "Thank you! Your enquiry has been saved.";
+    enquiryForm.reset();
+  } catch (error) {
+    formMessage.textContent = "Could not save your enquiry. Please try again.";
+  }
 });
+
+loadHistory();
